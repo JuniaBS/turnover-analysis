@@ -1,3 +1,2 @@
-# Portifolio.
-Este repositório contém projetos e estudos desenvolvidos como parte do meu portfólio em análise de dados. Cada projeto inclui documentação detalhada para facilitar a compreensão dos métodos aplicados e das decisões tomadas.
-Objetivos: Demonstrar habilidades em manipulação e análise de dados. Apresentar projetos baseados em dados públicos. Compartilhe conhecimento sobre ferramentas e boas práticas em análise de dados.
+Análise de Turnover em Empresa Fictícia: Explorando os Fatores de Retenção e Saída de Colaboradores
+O turnover, ou rotatividade de colaboradores, é um dos principais desafios enfrentados pelas organizações. Ele pode indicar problemas de clima organizacional, insatisfação, baixa remuneração ou falta de oportunidades de crescimento. Ao mesmo tempo, altos níveis de turnover acarretam custos com desligamentos, admissões e treinamentos, além de impactarem a produtividade. Neste estudo, utilizei uma base fictícia de Recursos Humanos contendo informações demográficas, profissionais e comportamentais de colaboradores, a fim de identificar padrões relacionados à permanência ou saída da empresa.
