@@ -10,7 +10,6 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](https://matplotlib.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](Turnover.ipynb)
-[![License: MIT](https://img.shields.io/badge/licença-MIT-22C55E)](LICENSE)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JuniaBS/turnover-analysis/blob/main/Turnover.ipynb)
 
 [Problema](#-problema-de-negócio) ·
@@ -182,8 +181,7 @@ python scripts/generate_figures.py
 │   ├── turnover_model.py       # regressão logística e modelo preditivo
 │   └── generate_figures.py     # gera as figuras do README
 ├── assets/figures/             # figuras usadas no README
-├── requirements.txt
-└── LICENSE
+└── requirements.txt
 ```
 
 ## ⚠️ Limitações
@@ -193,10 +191,6 @@ python scripts/generate_figures.py
 - Grupos pequenos (n < 100) têm intervalos de confiança largos.
 - O modelo foi validado em uma única base; em uso real, precisaria ser monitorado e recalibrado periodicamente.
 - Os resultados devem orientar políticas de retenção, nunca decisões individuais sobre colaboradores.
-
-## 📄 Licença
-
-Distribuído sob a licença MIT. Veja [`LICENSE`](LICENSE) para mais detalhes.
 
 ## 📬 Contato
 
