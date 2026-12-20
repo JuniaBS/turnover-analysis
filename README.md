@@ -1,45 +1,182 @@
+<div align="center">
+
 # Análise de Turnover de Colaboradores
 
-## Sobre o Projeto
+**Quem sai, quanto sai e onde o risco se concentra: uma análise exploratória e estatística de dados de RH para apoiar estratégias de retenção.**
 
-Este projeto apresenta uma análise exploratória de dados (EDA) sobre turnover de colaboradores em uma empresa fictícia. O objetivo é identificar fatores que podem estar associados ao desligamento de funcionários e gerar insights para apoiar estratégias de retenção de talentos.
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](https://matplotlib.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](Turnover.ipynb)
+[![License: MIT](https://img.shields.io/badge/licença-MIT-22C55E)](LICENSE)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JuniaBS/turnover-analysis/blob/main/Turnover.ipynb)
 
-O turnover é um indicador importante para as organizações, pois altos índices de rotatividade podem impactar a produtividade, aumentar custos de recrutamento e treinamento e afetar o clima organizacional.
+[Problema](#-problema-de-negócio) ·
+[Principais resultados](#-principais-resultados) ·
+[Recomendações](#-recomendações) ·
+[Metodologia](#-metodologia) ·
+[Como executar](#-como-executar)
 
-## Objetivos
+</div>
 
-- Identificar fatores relacionados à saída de colaboradores;
-- Comparar características de funcionários que permaneceram e dos que deixaram a empresa;
-- Avaliar o impacto de aspectos como satisfação, remuneração, promoções e horas extras;
-- Gerar insights para apoiar a tomada de decisão na área de Recursos Humanos.
+![Panorama: 1.470 colaboradores, 237 desligamentos, 16,1% de turnover, 2,9x mais saídas entre quem faz hora extra e 35% de turnover entre quem tem até 1 ano de casa](assets/figures/01-panorama.png)
 
-## Tecnologias Utilizadas
+## 🎯 Problema de negócio
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Google Colab
+O turnover gera custos diretos (rescisões, recrutamento, treinamento) e indiretos (perda de produtividade e de conhecimento). Para agir de forma preventiva, a área de RH precisa saber **quais perfis e condições de trabalho estão associados à saída de colaboradores**.
 
-## Análises Realizadas
+Este projeto analisa uma base de **1.470 colaboradores** com 21 variáveis demográficas, profissionais e comportamentais para responder:
 
-- Taxa geral de turnover;
-- Turnover por faixa etária;
-- Turnover por gênero;
-- Turnover por estado civil;
-- Turnover por nível de escolaridade;
-- Relação entre horas extras e desligamento;
-- Impacto da satisfação no trabalho;
-- Influência de promoções recentes;
-- Comparação salarial entre colaboradores que permaneceram e os que saíram.
+1. Qual é a taxa geral de turnover?
+2. Quais grupos apresentam taxas de desligamento acima da média?
+3. Hora extra, equilíbrio entre vida pessoal e profissional, satisfação e salário estão associados à saída?
+4. Quais variáveis têm a associação **estatisticamente mais forte** com o turnover?
 
-## Principais Resultados
+> Os dados são **fictícios** e foram usados exclusivamente para estudo e portfólio.
 
-A análise indicou que colaboradores com menor satisfação, menor equilíbrio entre vida pessoal e profissional, salários mais baixos e ausência de promoções recentes apresentaram maior tendência ao desligamento.
+## 📊 Principais resultados
 
-Também foram observados padrões relacionados ao tempo de empresa e à realização de horas extras, sugerindo possíveis oportunidades de melhoria nas estratégias de retenção.
+### 1. Hora extra, salário e tempo de casa são os principais sinais de risco
 
-## Conclusão
+![Taxa de turnover por grupo em seis fatores, com a média geral como referência](assets/figures/02-fatores-de-risco.png)
 
-Os resultados demonstram como a análise de dados pode auxiliar áreas de Recursos Humanos na identificação de fatores associados ao turnover e na definição de ações voltadas à retenção de talentos e melhoria da experiência dos colaboradores.
+- Quem **faz hora extra** sai **2,9 vezes mais**: 30,5% contra 10,4%.
+- **Equilíbrio de vida "Ruim"** (31,2%) e **satisfação "Baixa"** (25,4%) ficam bem acima da média de 16,1%.
+- **Jovens de 18 a 25 anos** (35,8%) e **solteiros** (25,5%) são os perfis demográficos com maior taxa de saída.
+
+### 2. A combinação crítica: hora extra + salário baixo
+
+![Mapa de calor do turnover por hora extra e faixa salarial](assets/figures/03-hora-extra-x-salario.png)
+
+Entre quem ganha **até R$ 2,5 mil e faz hora extra**, **68,6%** deixaram a empresa: mais de 4 vezes a média. Em todas as faixas salariais, fazer hora extra pelo menos dobra a taxa de saída.
+
+### 3. O primeiro ano é o período mais vulnerável
+
+![Taxa de turnover por tempo de empresa](assets/figures/04-tempo-de-empresa.png)
+
+**34,9%** de quem tem até 1 ano de casa saiu. A taxa cai de forma consistente com o tempo de empresa, até 8,1% acima de 10 anos.
+
+### 4. O que mais pesa, estatisticamente
+
+![Ranking de associação com o turnover pelo V de Cramér](assets/figures/05-forca-de-associacao.png)
+
+O teste qui-quadrado confirma: **hora extra, tempo de empresa e faixa salarial** têm as associações mais fortes. **Gênero e formação não apresentam associação significativa** (p > 0,05), portanto não devem orientar ações de retenção.
+
+## 💡 Recomendações
+
+| Achado | Evidência | Ação sugerida para RH |
+|:--|:--|:--|
+| Hora extra é o fator mais associado à saída | 30,5% vs. 10,4% | Monitorar horas extras recorrentes e revisar o dimensionamento das equipes |
+| Salário baixo + hora extra é a combinação crítica | 68,6% (n = 70) | Priorizar revisão salarial e de jornada nesse grupo |
+| O primeiro ano concentra as saídas | 34,9% com até 1 ano | Fortalecer onboarding, mentoria e check-ins de 30/60/90 dias |
+| Participação acionária retém | 24,4% sem ações vs. < 10% com 1–2 lotes | Avaliar ampliar incentivos de longo prazo |
+| Equilíbrio e satisfação baixos sinalizam risco | 31,2% e 25,4% | Usar a pesquisa de clima como indicador antecedente de saída |
+
+> Os números indicam **associações**, não causalidade. Devem orientar políticas de retenção, nunca decisões individuais sobre colaboradores.
+
+## 🔬 Metodologia
+
+1. **Preparação:** leitura da aba `Base` da planilha, verificação de nulos, duplicados e tipos; criação de faixas de idade, salário e tempo de empresa.
+2. **Taxa por grupo:** desligamentos ÷ total do grupo, sempre acompanhada do tamanho da amostra (`n`).
+3. **Incerteza:** intervalo de confiança de 95% pelo **método de Wilson**, adequado para proporções e grupos pequenos.
+4. **Teste de associação:** **qui-quadrado de independência** entre cada variável e o turnover, com o **V de Cramér** para comparar a força das associações em uma mesma escala.
+5. **Comunicação:** gráficos com uma única cor de destaque para grupos acima da média e a média geral como linha de referência.
+
+<details>
+<summary><b>Dicionário de dados</b></summary>
+
+| Variável | Descrição |
+|:--|:--|
+| `Funcionário_deixou_a_empresa` | Variável-alvo: se o colaborador deixou a empresa (Sim/Não) |
+| `Idade` | Idade do colaborador |
+| `Frequência de Viagens` | Frequência de viagens a trabalho |
+| `Distância_do_trabalho` | Distância em km até o trabalho |
+| `Formação` | Nível de formação |
+| `E-Sat` | Satisfação com o clima organizacional |
+| `Gênero` | Gênero do colaborador (H/M) |
+| `Estado_Civil` | Estado civil |
+| `Salário` | Salário mensal |
+| `Qte_Empresas_Trabalhadas` | Quantidade de empresas em que já trabalhou |
+| `Faz_hora_extras?` | Se costuma fazer hora extra |
+| `Perc_de_aumento` | Percentual de aumento salarial de 2018 a 2019 |
+| `Qte_ações_da_empresa` | Quantidade de lotes de ações da empresa |
+| `Tempo_de_carreira` | Anos de carreira |
+| `Horas_de_treinamento` | Horas de treinamento no último ano |
+| `Equilibrio_de_Vida` | Nota para o equilíbrio entre vida pessoal e profissional |
+| `Tempo_de_empresa` | Anos na empresa |
+| `Anos_no_mesmo_cargo` | Anos no cargo atual |
+| `Anos_desde_a_ultima_promocao` | Anos desde a última promoção |
+| `Anos_com_o_mesmo_chefe` | Anos com o mesmo gestor |
+
+</details>
+
+## 🛠️ Tecnologias
+
+| Etapa | Ferramentas |
+|:--|:--|
+| Manipulação de dados | Pandas, NumPy |
+| Estatística | SciPy (qui-quadrado), intervalo de Wilson |
+| Visualização | Matplotlib, Seaborn |
+| Ambiente | Jupyter Notebook, Google Colab |
+
+## 🚀 Como executar
+
+```bash
+git clone https://github.com/JuniaBS/turnover-analysis.git
+cd turnover-analysis
+pip install -r requirements.txt
+jupyter notebook Turnover.ipynb
+```
+
+Execute o notebook a partir da raiz do repositório: ele lê `Base_RH.xlsx` e importa as funções de `scripts/turnover_viz.py`. No Google Colab, clone o repositório antes de executar (`!git clone https://github.com/JuniaBS/turnover-analysis.git` e `%cd turnover-analysis`).
+
+Para recriar as figuras deste README:
+
+```bash
+python scripts/generate_figures.py
+```
+
+## 📁 Estrutura do projeto
+
+```text
+.
+├── Turnover.ipynb              # análise completa, com narrativa
+├── Base_RH.xlsx                # base de dados (abas Base e Metadados)
+├── scripts/
+│   ├── turnover_viz.py         # carga dos dados, métricas, testes e gráficos
+│   └── generate_figures.py     # gera as figuras do README
+├── assets/figures/             # figuras usadas no README
+├── requirements.txt
+└── LICENSE
+```
+
+## ⚠️ Limitações
+
+- A base é fictícia e representa um único recorte no tempo.
+- A análise é descritiva e associativa: não permite afirmar causalidade.
+- Algumas variáveis são correlacionadas entre si (idade, tempo de empresa e salário), e o efeito isolado de cada uma não foi estimado.
+- Grupos pequenos (n < 100) têm intervalos de confiança largos.
+
+## 🧭 Próximos passos
+
+- [ ] Regressão logística para estimar o efeito de cada fator controlando pelos demais
+- [ ] Modelo preditivo de risco de saída, com validação treino/teste
+- [ ] Dashboard interativo para acompanhamento contínuo dos indicadores
+
+## 📄 Licença
+
+Distribuído sob a licença MIT. Veja [`LICENSE`](LICENSE) para mais detalhes.
+
+## 📬 Contato
+
+Os meus canais de contato estão no meu perfil do GitHub: **[github.com/JuniaBS](https://github.com/JuniaBS)**.
+Feedbacks e sugestões também são bem-vindos via [issues](https://github.com/JuniaBS/turnover-analysis/issues).
+
+---
+
+<div align="center">
+
+Desenvolvido por **[JuniaBS](https://github.com/JuniaBS)**
+
+</div>
