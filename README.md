@@ -2,11 +2,12 @@
 
 # Análise de Turnover de Colaboradores
 
-**Quem sai, quanto sai e onde o risco se concentra: uma análise exploratória e estatística de dados de RH para apoiar estratégias de retenção.**
+**Quem sai, por que sai e como antecipar: análise exploratória, testes estatísticos, regressão logística e modelo preditivo sobre dados de RH.**
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](https://matplotlib.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](Turnover.ipynb)
 [![License: MIT](https://img.shields.io/badge/licença-MIT-22C55E)](LICENSE)
@@ -14,6 +15,7 @@
 
 [Problema](#-problema-de-negócio) ·
 [Principais resultados](#-principais-resultados) ·
+[Modelagem](#-modelagem) ·
 [Recomendações](#-recomendações) ·
 [Metodologia](#-metodologia) ·
 [Como executar](#-como-executar)
@@ -32,6 +34,8 @@ Este projeto analisa uma base de **1.470 colaboradores** com 21 variáveis demog
 2. Quais grupos apresentam taxas de desligamento acima da média?
 3. Hora extra, equilíbrio entre vida pessoal e profissional, satisfação e salário estão associados à saída?
 4. Quais variáveis têm a associação **estatisticamente mais forte** com o turnover?
+5. Qual o efeito de cada fator **isoladamente**, controlando pelos demais?
+6. É possível **prever** quem tem maior risco de sair?
 
 > Os dados são **fictícios** e foram usados exclusivamente para estudo e portfólio.
 
@@ -63,15 +67,42 @@ Entre quem ganha **até R$ 2,5 mil e faz hora extra**, **68,6%** deixaram a empr
 
 O teste qui-quadrado confirma: **hora extra, tempo de empresa e faixa salarial** têm as associações mais fortes. **Gênero e formação não apresentam associação significativa** (p > 0,05), portanto não devem orientar ações de retenção.
 
+## 🤖 Modelagem
+
+### Regressão logística: o efeito de cada fator, controlando pelos demais
+
+![Odds ratios da regressão logística com intervalos de confiança](assets/figures/06-odds-ratios.png)
+
+Idade, salário e tempo de casa andam juntos, então a comparação simples pode confundir efeitos. A regressão logística isola cada um:
+
+- **Hora extra é o fator mais forte:** mesmo comparando pessoas com salário, idade e tempo de casa iguais, a chance de saída é **5,1 vezes maior**.
+- **Equilíbrio ruim (2,8x), satisfação baixa (2,7x), não possuir ações (2,6x) e viajar frequentemente (2,3x)** têm efeitos fortes e independentes.
+- Cada **ano sem promoção** aumenta a chance de saída em 16%.
+- **Estado civil deixa de ser significativo:** a taxa maior entre solteiros era explicada por idade e participação acionária.
+
+### Modelo preditivo de risco de saída
+
+![Curva ROC e curva de captura do modelo na base de teste](assets/figures/07-modelo-preditivo.png)
+
+| Etapa | Resultado |
+|:--|:--|
+| Comparação por validação cruzada (5 folds, só no treino) | Regressão logística (AUC 0,81) > Gradient Boosting (0,80) > Random Forest (0,80) |
+| Avaliação final na base de teste (25%, nunca vista no treino) | **AUC-ROC 0,81** · AUC-PR 0,54 (aleatório: 0,16) |
+| Uso prático | Priorizando os **20% de maior risco**, o RH alcança **56% das saídas** (2,8x uma seleção aleatória) |
+
+O modelo mais simples venceu: com uma base pequena, a regressão logística generaliza melhor e ainda é **interpretável**.
+
 ## 💡 Recomendações
 
 | Achado | Evidência | Ação sugerida para RH |
 |:--|:--|:--|
-| Hora extra é o fator mais associado à saída | 30,5% vs. 10,4% | Monitorar horas extras recorrentes e revisar o dimensionamento das equipes |
+| Hora extra é o fator mais associado à saída | 30,5% vs. 10,4%; OR = 5,1 | Monitorar horas extras recorrentes e revisar o dimensionamento das equipes |
 | Salário baixo + hora extra é a combinação crítica | 68,6% (n = 70) | Priorizar revisão salarial e de jornada nesse grupo |
 | O primeiro ano concentra as saídas | 34,9% com até 1 ano | Fortalecer onboarding, mentoria e check-ins de 30/60/90 dias |
 | Participação acionária retém | 24,4% sem ações vs. < 10% com 1–2 lotes | Avaliar ampliar incentivos de longo prazo |
+| Estagnação na carreira pesa | +16% de chance por ano sem promoção | Revisar trilhas de carreira e critérios de promoção |
 | Equilíbrio e satisfação baixos sinalizam risco | 31,2% e 25,4% | Usar a pesquisa de clima como indicador antecedente de saída |
+| O risco pode ser antecipado | Top 20% de risco concentra 56% das saídas | Usar o score para direcionar **programas** preventivos |
 
 > Os números indicam **associações**, não causalidade. Devem orientar políticas de retenção, nunca decisões individuais sobre colaboradores.
 
@@ -81,7 +112,9 @@ O teste qui-quadrado confirma: **hora extra, tempo de empresa e faixa salarial**
 2. **Taxa por grupo:** desligamentos ÷ total do grupo, sempre acompanhada do tamanho da amostra (`n`).
 3. **Incerteza:** intervalo de confiança de 95% pelo **método de Wilson**, adequado para proporções e grupos pequenos.
 4. **Teste de associação:** **qui-quadrado de independência** entre cada variável e o turnover, com o **V de Cramér** para comparar a força das associações em uma mesma escala.
-5. **Comunicação:** gráficos com uma única cor de destaque para grupos acima da média e a média geral como linha de referência.
+5. **Regressão logística** (statsmodels) com 14 variáveis para estimar *odds ratios* ajustados, com IC 95%.
+6. **Modelo preditivo:** separação estratificada treino/teste (75/25), comparação de 3 algoritmos por validação cruzada de 5 folds e avaliação final única na base de teste (AUC-ROC, AUC-PR e curva de captura).
+7. **Comunicação:** gráficos com uma única cor de destaque para grupos acima da média e a média geral como linha de referência.
 
 <details>
 <summary><b>Dicionário de dados</b></summary>
@@ -116,7 +149,8 @@ O teste qui-quadrado confirma: **hora extra, tempo de empresa e faixa salarial**
 | Etapa | Ferramentas |
 |:--|:--|
 | Manipulação de dados | Pandas, NumPy |
-| Estatística | SciPy (qui-quadrado), intervalo de Wilson |
+| Estatística | SciPy (qui-quadrado), statsmodels (regressão logística), intervalo de Wilson |
+| Machine learning | scikit-learn (regressão logística, Random Forest, Gradient Boosting, validação cruzada) |
 | Visualização | Matplotlib, Seaborn |
 | Ambiente | Jupyter Notebook, Google Colab |
 
@@ -145,6 +179,7 @@ python scripts/generate_figures.py
 ├── Base_RH.xlsx                # base de dados (abas Base e Metadados)
 ├── scripts/
 │   ├── turnover_viz.py         # carga dos dados, métricas, testes e gráficos
+│   ├── turnover_model.py       # regressão logística e modelo preditivo
 │   └── generate_figures.py     # gera as figuras do README
 ├── assets/figures/             # figuras usadas no README
 ├── requirements.txt
@@ -154,15 +189,10 @@ python scripts/generate_figures.py
 ## ⚠️ Limitações
 
 - A base é fictícia e representa um único recorte no tempo.
-- A análise é descritiva e associativa: não permite afirmar causalidade.
-- Algumas variáveis são correlacionadas entre si (idade, tempo de empresa e salário), e o efeito isolado de cada uma não foi estimado.
+- Mesmo a regressão logística estima associações ajustadas, não efeitos causais: variáveis não observadas (gestão, área, cargo) podem influenciar os resultados.
 - Grupos pequenos (n < 100) têm intervalos de confiança largos.
-
-## 🧭 Próximos passos
-
-- [ ] Regressão logística para estimar o efeito de cada fator controlando pelos demais
-- [ ] Modelo preditivo de risco de saída, com validação treino/teste
-- [ ] Dashboard interativo para acompanhamento contínuo dos indicadores
+- O modelo foi validado em uma única base; em uso real, precisaria ser monitorado e recalibrado periodicamente.
+- Os resultados devem orientar políticas de retenção, nunca decisões individuais sobre colaboradores.
 
 ## 📄 Licença
 

@@ -11,6 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import turnover_model as tm
 import turnover_viz as tv
 
 OUTPUT = tv.ROOT / "assets" / "figures"
@@ -22,6 +23,20 @@ FIGURES = {
     "04-tempo-de-empresa.png": tv.tenure_curve,
     "05-forca-de-associacao.png": tv.association_ranking,
 }
+
+
+def odds_ratios(df):
+    return tm.odds_ratio_plot(tm.odds_ratio_table(tm.fit_logit(tm.build_features(df))))
+
+
+def model_performance(df):
+    X_train, X_test, y_train, y_test = tm.split(tm.build_features(df))
+    model = tm.candidate_models()["Regressão logística"]
+    return tm.model_performance_plot(tm.evaluate_holdout(model, X_train, X_test, y_train, y_test))
+
+
+FIGURES["06-odds-ratios.png"] = odds_ratios
+FIGURES["07-modelo-preditivo.png"] = model_performance
 
 
 def main() -> None:
