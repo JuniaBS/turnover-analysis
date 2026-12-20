@@ -192,11 +192,6 @@ python scripts/generate_figures.py
 - O modelo foi validado em uma única base; em uso real, precisaria ser monitorado e recalibrado periodicamente.
 - Os resultados devem orientar políticas de retenção, nunca decisões individuais sobre colaboradores.
 
-## 📬 Contato
-
-Os meus canais de contato estão no meu perfil do GitHub: **[github.com/JuniaBS](https://github.com/JuniaBS)**.
-Feedbacks e sugestões também são bem-vindos via [issues](https://github.com/JuniaBS/turnover-analysis/issues).
-
 ---
 
 <div align="center">
